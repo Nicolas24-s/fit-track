@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fit Track - Fitness Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Auth Section -->
+    <div id="auth-section" class="auth-container">
+      <div class="auth-card">
+        <h1>Fit Track</h1>
+        <p class="subtitle">Your Personal Fitness Companion</p>
+        
+        <div class="auth-tabs">
+          <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+          <button class="tab-btn" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form active">
+          <input type="email" id="login-email" placeholder="Email" required>
+          <input type="password" id="login-password" placeholder="Password" required>
+          <button type="submit" class="btn-primary">Login</button>
+          <p id="login-error" class="error-msg"></p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form">
+          <input type="text" id="register-name" placeholder="Full Name" required>
+          <input type="email" id="register-email" placeholder="Email" required>
+          <input type="password" id="register-password" placeholder="Password" required>
+          <input type="number" id="register-age" placeholder="Age">
+          <input type="number" id="register-weight" placeholder="Weight (kg)">
+          <input type="number" id="register-height" placeholder="Height (cm)">
+          <button type="submit" class="btn-primary">Register</button>
+          <p id="register-error" class="error-msg"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard-section" class="dashboard" style="display: none;">
+      <header class="navbar">
+        <h1>Fit Track</h1>
+        <button onclick="logout()" class="btn-secondary">Logout</button>
+      </header>
+
+      <div class="container">
+        <!-- Stats -->
+        <section class="stats-section">
+          <h2>Today's Stats</h2>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h3>Total Workouts</h3>
+              <p id="total-workouts" class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Total Calories</h3>
+              <p id="total-calories" class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Total Duration</h3>
+              <p id="total-duration" class="stat-value">0 min</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Add Workout Form -->
+        <section class="add-workout-section">
+          <h2>Add Workout</h2>
+          <form id="workout-form" class="workout-form">
+            <div class="form-group">
+              <label for="exercise-type">Exercise Type</label>
+              <select id="exercise-type" required>
+                <option value="">Select exercise type</option>
+                <option value="Running">Running</option>
+                <option value="Cycling">Cycling</option>
+                <option value="Swimming">Swimming</option>
+                <option value="Gym">Gym</option>
+                <option value="Yoga">Yoga</option>
+                <option value="Walking">Walking</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="duration">Duration (minutes)</label>
+              <input type="number" id="duration" min="1" required>
+            </div>
+
+            <div class="form-group">
+              <label for="calories">Calories Burned</label>
+              <input type="number" id="calories" min="1" required>
+            </div>
+
+            <div class="form-group">
+              <label for="intensity">Intensity</label>
+              <select id="intensity">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Notes</label>
+              <textarea id="notes" placeholder="Add any notes about your workout..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">Add Workout</button>
+          </form>
+        </section>
+
+        <!-- Workouts List -->
+        <section class="workouts-section">
+          <h2>Your Workouts</h2>
+          <div id="workouts-list" class="workouts-list">
+            <p class="no-data">No workouts yet. Start by adding one!</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
